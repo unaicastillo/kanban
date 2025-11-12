@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,22 +8,48 @@
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
-<body>
-    <div class="container">
-        <h1>KanBan</h1>
-        <div class="container-activities">
-            <div class="column" id="toDo">
-                <div class="title"></div>
-            </div>
-            <div class="column" id="doing">
-                <div class="title"></div>
-                
-            </div>
-            <div class="column" id="done">
-                <div class="title"></div>
 
+<body>
+    <h1>Kanban</h1>
+    <div class="kanban">
+        <div class="column">
+            <div class="column-header">Todo</div>
+            <div class="card">
+                <div class="card-text">Terminar la tarea 2 de cliente: Lorem ipsum dolor sit amet consectetur adipisicing elit.</div>
+                <span class="delete">×</span>
             </div>
+            <div class="card">
+                <div class="card-text">Terminar la tarea 3 de cliente: Lorem ipsum dolor sit amet consectetur adipisicing elit.</div>
+                <span class="delete">×</span>
+            </div>
+            <div class="card">
+                <div class="card-text">Terminar la tarea 2 de diseño</div>
+                <span class="delete">×</span>
+            </div>
+            <div class="card">
+                <div class="card-text">Terminar la tarea 1 de servidor. Lorem ipsum dolor sit amet consectetur adipisicing elit.</div>
+                <span class="delete">×</span>
+            </div>
+            <div class="add-card-row">
+                <button type="button" class="add-card-button">añadir tarjeta</button>
+                <span class="add-card-right">×</span>
+            </div>
+        </div>
+
+        <div class="column">
+            <div class="column-header">Doing</div>
+            <div class="card">
+                <div class="card-text">Terminar la tarea 1 de cliente: Lorem ipsum dolor sit amet consectetur adipisicing elit.</div>
+                <span class="delete">×</span>
+            </div>
+            <p class="add-card">+ Añadir una tarjeta</p>
+        </div>
+
+        <div class="column">
+            <div class="column-header">Done</div>
+            <p class="add-card">+ Añadir una tarjeta</p>
         </div>
     </div>
 </body>
+
 </html>

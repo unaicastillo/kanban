@@ -1,40 +1,125 @@
-*{
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-body{
+
+body {
     background-color: rgb(140, 101, 203);
-    display: flex;
+    display: grid;
     justify-content: center;
     align-items: center;
 }
-.container{
-    width: 210vh;
-    height: 100vh;
-    justify-content: space-around;
-    border: 2px solid black;
-    padding: 20px;
-}
-.container-activities{
+
+.kanban {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 95%;
+    justify-content: space-around;
+    gap: 20px;
 }
-.column{
-    width: 30%;
-    height: 80vh;
+
+.column {
     background-color: white;
-    border: 2px solid black;
-    border-radius: 10px;    
-}
-.title{
-    margin: 12px;
-    
-    background-color: rgb(140, 101, 203);
-    text-align: center;
-    font-size: 24px;
-    font-weight: bold;
+    border-radius: 10px;
     padding: 10px;
+    width: 300px;
+    min-height: 400px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+}
+
+.column-header {
+    background-color: #d9d2eb;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    position: relative;
+    /* keep the card stable; animate inner text instead */
+    transition: background-color 0.3s ease;
+}
+
+.card:hover {
+    background-color: #ece6ff;
+}
+
+.card-text {
+    display: inline-block; /* allow transform without affecting layout */
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-text {
+    transform: translateX(-6px);
+}
+
+.card .delete {
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    color: #333;
+    font-weight: bold;
+    font-size: 18px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    cursor: pointer;
+}
+
+.card:hover .delete {
+    opacity: 1;
+}
+
+.add-card {
+    border-radius: 6px;
+    padding: 8px;
+    color: #333;
+    cursor: pointer;
+    text-align: center;
+    margin-left: 0;
+}
+
+/* button-style for the submit input used in the first column */
+.add-card-button {
+    display: inline-block;
+    color: #fff; /* white text */
+    background-color: #007bff; /* blue background */
+    border: none;
+    padding: 8px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    font-size: 14px;
+}
+
+.add-card-button:focus {
+    outline: 2px solid rgba(0,123,255,0.4);
+}
+
+/* new layout: button takes 50% aligned left and a cross at the far right */
+.add-card-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.add-card-row .add-card-button {
+    width: 50%;
+    text-align: left;
+    padding-left: 12px;
+}
+
+.add-card-right {
+    margin-left: auto;
+    font-weight: bold;
+    font-size: 18px;
+    color: #333;
+    cursor: pointer;
 }
