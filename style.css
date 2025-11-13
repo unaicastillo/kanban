@@ -44,7 +44,6 @@ body {
     margin-bottom: 10px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
     position: relative;
-    /* keep the card stable; animate inner text instead */
     transition: background-color 0.3s ease;
 }
 
@@ -53,7 +52,7 @@ body {
 }
 
 .card-text {
-    display: inline-block; /* allow transform without affecting layout */
+    display: inline-block;
     transition: transform 0.3s ease;
 }
 
@@ -86,11 +85,10 @@ body {
     margin-left: 0;
 }
 
-/* button-style for the submit input used in the first column */
 .add-card-button {
     display: inline-block;
-    color: #fff; /* white text */
-    background-color: #007bff; /* blue background */
+    color: #fff; 
+    background-color: #007bff; 
     border: none;
     padding: 8px 10px;
     border-radius: 6px;
@@ -103,7 +101,6 @@ body {
     outline: 2px solid rgba(0,123,255,0.4);
 }
 
-/* new layout: button takes 50% aligned left and a cross at the far right */
 .add-card-row {
     display: flex;
     align-items: center;
